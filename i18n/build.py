@@ -208,6 +208,21 @@ def rewrite_urls(soup, src, code):
                 el[a] = '../' + v
 
 
+# Google's official "Get it on Google Play" badge in each page's language. English and Armenian use the English
+# artwork (Google has no Armenian badge); the others sit edge to edge with less top padding, hence gplay-b.
+PLAY_BADGE = {'de': 'de', 'es': 'es', 'fr': 'fr', 'id': 'id', 'ja': 'ja', 'ko': 'ko', 'pt': 'pt-br', 'ru': 'ru',
+              'tr': 'tr', 'vi': 'vi', 'zh': 'zh-cn'}
+
+
+def play_badge(html, code):
+    loc = PLAY_BADGE.get(code)
+    if not loc:
+        return html
+    html = html.replace('/intl/en_us/badges/static/images/badges/en_badge_web_generic.png',
+                        f'/intl/{loc}/badges/static/images/badges/{loc}_badge_web_generic.png')
+    return html.replace('class="gplay gplay-a"', 'class="gplay gplay-b"')
+
+
 def build():
     tr = {}
     for c in CODES[1:]:
@@ -242,6 +257,7 @@ def build():
                 og['content'] = OG_LOCALE.get(code, code)
             rewrite_urls(soup, src, code)
             out = str(soup)
+            out = play_badge(out, code)
             out = re.sub(r'<!-- i18n:head -->.*?<!-- /i18n:head -->', lambda m: head_block(src, code), out, flags=re.S)
             out = re.sub(r'<!-- i18n:menu -->.*?<!-- /i18n:menu -->', lambda m: menu_block(src, code), out, flags=re.S)
             dest = os.path.join(ROOT, code, src)

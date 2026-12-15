@@ -245,6 +245,53 @@ main,
     border-color: #fff;
 }
 
+/* Google Play: Google's official badge artwork, cropped to its own edge and sized to match the App Store button.
+   gplay-a = English/Armenian artwork (41px padding all round), gplay-b = the other languages (29px top/bottom). */
+.gplay {
+    --badge-h: 58px;
+    position: relative;
+    display: inline-block;
+    flex: none;
+    height: var(--badge-h);
+    overflow: hidden;
+    border-radius: 11px;
+    transition: transform 0.15s ease;
+}
+
+.gplay img {
+    position: absolute;
+    max-width: none;
+    width: auto;
+}
+
+.gplay-a {
+    width: calc(var(--badge-h) * 564 / 168);
+}
+
+.gplay-a img {
+    height: calc(var(--badge-h) * 250 / 168);
+    left: calc(var(--badge-h) * -41 / 168);
+    top: calc(var(--badge-h) * -41 / 168);
+}
+
+.gplay-b {
+    width: calc(var(--badge-h) * 646 / 192);
+}
+
+.gplay-b img {
+    height: calc(var(--badge-h) * 250 / 192);
+    left: 0;
+    top: calc(var(--badge-h) * -29 / 192);
+}
+
+.gplay:hover {
+    transform: translateY(-2px);
+}
+
+.gplay:active {
+    transform: translateY(2px);
+}
+
 .store:not([href]) {
     cursor: default;
 }
@@ -556,7 +603,7 @@ main,
     }
     .stores {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
     }
     .store {
         justify-content: center;
