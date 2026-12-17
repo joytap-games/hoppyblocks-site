@@ -124,5 +124,6 @@
   "Out now on the App Store and Google Play": "App Store と Google Play で配信中",
   "Hoppy Blocks is free on iPhone, iPad and Android.": "Hoppy Blocks は iPhone、iPad、Android で無料で遊べます。",
   "When AdMob has no ad available, the ad may come from Unity Ads (Unity Technologies) instead. It is set up the same way: every player is treated as a child, so Unity shows only contextual, non-personalized ads, and the app gives it no access to the advertising identifier. To deliver ads and prevent fraud, Unity may process similar limited technical information, such as your IP address, the type of device and how ads are viewed. <a href=\"https://unity.com/legal/game-player-and-app-user-privacy-policy\">Unity Privacy Policy</a>": "AdMob に表示できる広告がない場合は、代わりに Unity Ads（Unity Technologies）の広告が表示されることがあります。設定は同じで、すべてのプレイヤーを子どもとして扱うため、Unity はパーソナライズされていないコンテキスト広告だけを表示し、アプリは広告 ID へのアクセスを Unity に与えません。広告の配信と不正防止のため、Unity は IP アドレス、端末の種類、広告の表示状況など、同様の限られた技術情報を処理することがあります。 <a href=\"https://unity.com/legal/game-player-and-app-user-privacy-policy\">Unity プライバシーポリシー</a>",
-  "Get it on Google Play": "Google Play で手に入れよう"
+  "Get it on Google Play": "Google Play で手に入れよう",
+  "<span>© 2026 Joytap Games</span> <a href=\"privacy/\">Privacy Policy</a> <a href=\"/support/\">Support</a> <a href=\"https://www.youtube.com/@joytap_games\" rel=\"noopener\">YouTube</a>": "<span>© 2026 Joytap Games</span> <a href=\"privacy/\">プライバシーポリシー</a> <a href=\"/support/\">サポート</a> <a href=\"https://www.youtube.com/@joytap_games\" rel=\"noopener\">YouTube</a>"
 }
